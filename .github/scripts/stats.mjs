@@ -22,6 +22,16 @@ const base = await gql(
     "pullRequests { totalCount } } }",
 );
 const viewer = base.viewer;
+let repoCount = 0;
+for (let page = 1; ; page++) {
+  const res = await fetch(
+    "https://api.github.com/user/repos?visibility=all&affiliation=owner,collaborator,organization_member&per_page=100&page=" + page,
+    { headers: { Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" } },
+  );
+  const batch = await res.json();
+  repoCount += batch.filter((r) => !r.fork).length;
+  if (batch.length < 100) break;
+}
 const created = new Date(viewer.createdAt);
 const now = new Date();
 
@@ -79,7 +89,7 @@ const card = (w, h) => '<rect x="0.5" y="0.5" rx="6" width="' + (w - 1) + '" hei
 const bars = (data, x0, y0, w, h, color) => {
   const max = Math.max(1, ...data.map((d) => d[1]));
   const slot = w / data.length;
-  const bw = Math.min(slot * 0.62, 40);
+  const bw = Math.min(slot * 0.62, 56);
   return data
     .map(([label, v], i) => {
       const bh = Math.max(2, (v / max) * (h - 34));
@@ -99,7 +109,7 @@ const bars = (data, x0, y0, w, h, color) => {
 {
   const W = 1000, H = 360, P = 25;
   const kpis = [
-    ["Repositories", viewer.repositories.totalCount],
+    ["Repositories", repoCount],
     ["Commits", commits],
     ["Pull requests", viewer.pullRequests.totalCount],
     ["Contributions", contributions],
@@ -122,8 +132,8 @@ const bars = (data, x0, y0, w, h, color) => {
     '<text x="' + P + '" y="34" class="h">GitHub activity across all repositories</text>' +
     '<text x="' + P + '" y="52" class="s">Public, private &amp; organization · since ' + created.getUTCFullYear() + "</text>" +
     tiles +
-    '<text x="' + P + '" y="176" class="s">Contributions per year</text>' +
-    bars(years, P, 186, W - P * 2, 160, "#7aa2f7") +
+    '<text x="' + P + '" y="176" class="s">Contributions per year · last 6 years</text>' +
+    bars(years.slice(-6), P, 186, W - P * 2, 160, "#7aa2f7") +
     "</svg>";
   mkdirSync("assets", { recursive: true });
   writeFileSync("assets/overview.svg", svg);
@@ -142,4 +152,4 @@ const bars = (data, x0, y0, w, h, color) => {
   writeFileSync("assets/activity.svg", svg);
 }
 
-console.log("repos=" + viewer.repositories.totalCount + " commits=" + commits + " contributions=" + contributions + " longest=" + longest);
+console.log("repos=" + repoCount + " commits=" + commits + " contributions=" + contributions + " longest=" + longest);
