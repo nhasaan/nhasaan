@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Md.%20Nazmul%20Hasan%20Sarkar&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Lead%20Software%20Engineer%20%C2%B7%20Node.js%2FTypeScript%2C%20Go%2C%20Python%20%C2%B7%20AWS%20Serverless%20%26%20AI%20SaaS&descAlignY=58&descSize=16" alt="banner" />
+  <img width="100%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/banner.svg" alt="Md. Nazmul Hasan Sarkar — Lead Software Engineer" />
 </p>
 
 <p align="center">
@@ -61,8 +61,5 @@
   <img src="https://streak-stats.demolab.com?user=nhasaan&theme=tokyonight&hide_border=true" />
 </p>
 
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=nhasaan&theme=tokyo-night&hide_border=true&area=true" />
-</p>
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" />
