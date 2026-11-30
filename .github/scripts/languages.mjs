@@ -68,7 +68,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 const W = 495, PAD = 25, BAR_W = W - PAD * 2;
 const rows = Math.ceil(top.length / 2);
-const H = 110 + rows * 26;
+const H = Math.max(240, 110 + rows * 26);
 let x = PAD;
 const bar = top.map(([n, p], i) => {
   const w = (p / 100) * BAR_W;
