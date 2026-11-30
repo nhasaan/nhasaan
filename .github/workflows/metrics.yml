@@ -17,36 +17,23 @@ jobs:
   metrics:
     runs-on: ubuntu-latest
     steps:
-      # Overview: totals + full-year contribution calendar (no repo names)
-      - uses: lowlighter/metrics@latest
-        with:
-          filename: assets/metrics-overview.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: nhasaan
-          template: classic
-          base: header, activity, community, repositories
-          config_timezone: Asia/Dhaka
-          repositories_affiliations: owner, collaborator, organization_member
-          repositories_forks: no
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-      # Languages across ALL repos (own script; percentages only, no repo names)
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build languages chart
+
+      # Charts across ALL repos (public, private, organization). Totals only, no repo names.
+      - name: Build charts
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: |
-          git pull --ff-only origin main
+          node .github/scripts/stats.mjs
           node .github/scripts/languages.mjs
-      - name: Commit languages chart
+
+      - name: Commit charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/languages.svg
-          git diff --cached --quiet || (git commit -m "Update languages chart [skip ci]" && git push)
+          git rm -q --ignore-unmatch assets/metrics-overview.svg assets/metrics-languages.svg
+          git add assets/overview.svg assets/activity.svg assets/languages.svg
+          git diff --cached --quiet || (git commit -m "Update profile charts [skip ci]" && git push)
