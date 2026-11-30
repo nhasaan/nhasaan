@@ -83,6 +83,9 @@ const STYLE =
   ".kl{font:400 12px 'Segoe UI',Ubuntu,Sans-Serif;fill:#38bdae}" +
   ".v{font:600 11px 'Segoe UI',Ubuntu,Sans-Serif;fill:#c0caf5}" +
   ".l{font:400 11px 'Segoe UI',Ubuntu,Sans-Serif;fill:#9aa5ce}" +
+  ".bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}" +
+  "@keyframes grow{from{transform:scaleY(0)}}" +
+  ".lbl{animation:fadein .6s ease-out both}@keyframes fadein{from{opacity:0}}" +
   "</style>";
 const card = (w, h) => '<rect x="0.5" y="0.5" rx="6" width="' + (w - 1) + '" height="' + (h - 1) + '" fill="#1a1b27"/>';
 
@@ -97,8 +100,8 @@ const bars = (data, x0, y0, w, h, color) => {
       const y = y0 + h - 18 - bh;
       const cx = (x + bw / 2).toFixed(1);
       return (
-        '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + color + '"/>' +
-        '<text x="' + cx + '" y="' + (y - 5).toFixed(1) + '" class="v" text-anchor="middle">' + (v ? fmt(v) : "") + "</text>" +
+        '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + color + '" class="bar" style="animation-delay:' + (i * 0.07).toFixed(2) + 's"/>' +
+        '<text x="' + cx + '" y="' + (y - 5).toFixed(1) + '" class="v lbl" text-anchor="middle" style="animation-delay:' + (0.5 + i * 0.07).toFixed(2) + 's">' + (v ? fmt(v) : "") + "</text>" +
         '<text x="' + cx + '" y="' + (y0 + h - 2) + '" class="l" text-anchor="middle">' + label + "</text>"
       );
     })
