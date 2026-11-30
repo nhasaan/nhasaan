@@ -62,14 +62,15 @@ I bring AI into real products the same way I build backends: measured, with guar
 
 ## 📊 GitHub stats
 
+<sub>Generated monthly from all my repositories (public, private and organization) via GitHub Actions. Only totals are shown.</sub>
+
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=nhasaan&show_icons=true&count_private=true&include_all_commits=true&theme=tokyonight&hide_border=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nhasaan&layout=compact&langs_count=8&theme=tokyonight&hide_border=true" />
+  <img width="49%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/languages.svg" alt="Languages across all repositories" />
+  <img width="49%" src="https://streak-stats.demolab.com?user=nhasaan&theme=tokyonight&hide_border=true" alt="Contribution streak" />
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=nhasaan&theme=tokyonight&hide_border=true" />
+  <img src="https://github.com/nhasaan/nhasaan/raw/main/assets/metrics-overview.svg" alt="Activity overview" />
 </p>
-
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" />
