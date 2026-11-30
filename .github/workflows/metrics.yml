@@ -31,20 +31,22 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
 
-      # Languages across public + private repos (percentages only)
-      - uses: lowlighter/metrics@latest
+      # Languages across ALL repos (own script; percentages only, no repo names)
+      - uses: actions/checkout@v4
         with:
-          filename: assets/metrics-languages.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: nhasaan
-          template: classic
-          base: header
-          config_timezone: Asia/Dhaka
-          repositories_affiliations: owner, collaborator, organization_member
-          repositories_forks: no
-          plugin_languages: yes
-          plugin_languages_limit: 8
-          plugin_languages_threshold: 0%
-          plugin_languages_sections: most-used
-          plugin_languages_details: percentage
-          plugin_languages_ignored: html, css, scss, shell, dockerfile, blade
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build languages chart
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          git pull --ff-only origin main
+          node .github/scripts/languages.mjs
+      - name: Commit languages chart
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/languages.svg
+          git diff --cached --quiet || (git commit -m "Update languages chart [skip ci]" && git push)
