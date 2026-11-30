@@ -27,13 +27,22 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: |
+          node .github/scripts/cards.mjs
           node .github/scripts/stats.mjs
           node .github/scripts/languages.mjs
+
+      # Animated contribution snake (dark palette)
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: nhasaan
+          github_token: ${{ secrets.METRICS_TOKEN }}
+          outputs: |
+            assets/snake.svg?palette=github-dark&color_snake=#bb9af7&color_dots=#24283b,#2a3f6b,#3d5fa0,#5a82d0,#7aa2f7
 
       - name: Commit charts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm -q --ignore-unmatch assets/metrics-overview.svg assets/metrics-languages.svg
-          git add assets/overview.svg assets/activity.svg assets/languages.svg
+          git add assets/
           git diff --cached --quiet || (git commit -m "Update profile charts [skip ci]" && git push)
