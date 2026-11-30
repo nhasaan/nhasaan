@@ -39,11 +39,7 @@ I'm a **Lead Software Engineer** with **15 years** of experience, mostly backend
 
 </details>
 
-## 🧩 Products
-
 <p align="center"><img width="100%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/products.svg" alt="Mavira, RxDokan, Sorboraho, Burup, TutsPaper, AI Photoshoot and MyFitSize" /></p>
-
-## 💼 Experience
 
 <p align="center"><img width="100%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/timeline.svg" alt="Experience timeline from 2011 to now" /></p>
 
