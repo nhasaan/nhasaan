@@ -18,17 +18,27 @@
 - 🧑‍💻 **Lead Software Engineer** with **15 years** of experience, mostly backend — Node.js/TypeScript (NestJS, Fastify), Go, Python
 - 🤖 Building **multi-tenant SaaS with AI in production** — LLMs, vision, image generation, with checks and fallbacks when the AI gets it wrong
 - 🌍 **8+ years** with international teams and clients (Australia, Canada) · Dhaka, GMT+6, UK business-hours overlap
-- 🎓 Currently in the **AI Engineering Bootcamp (Batch 10) at Ostad**
+- 🎓 Completing the **AI Engineering Bootcamp (Batch 10) at Ostad**
 - 💼 **Open to full-time, contract and remote roles** — can start right away
 
 ## 📈 Key results
 
-| | |
+| Result | How |
 |---|---|
 | **40M users** | Moved Banglalink's telecom platform from monoliths to NestJS & Go microservices |
 | **Millions of req** | Go JWT authorization service behind Nginx; designed BL-IAM with network login |
 | **75% faster releases** | Containerised 9 production apps — hours instead of days |
 | **~60% lower latency** | Query and index tuning on SaaS backends |
+
+## 🤖 AI engineering
+
+I bring AI into real products the same way I build backends: measured, with guardrails, and owned in production.
+
+- **LLM integration:** multi-model routing via OpenRouter, picking the right model per task (Claude, GPT, Gemini, Flux, Veo)
+- **Vision & generation:** reading size-chart images, shelf photos and Bangla slips; product photo, recolor and short video generation
+- **Reliability:** validating model output, rule-based fallbacks when the AI gets it wrong, human approval where it matters
+- **Pipelines:** ranking and recommendation flows, queued async jobs (SQS, Redis), per-tenant credit and cost tracking
+- **Learning:** finishing the **AI Engineering Bootcamp (Batch 10) at Ostad**, deepening Python, ML fundamentals and model-building
 
 ## 🧩 Recent product work
 
