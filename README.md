@@ -26,7 +26,7 @@
 | Result | How |
 |---|---|
 | **40M users** | Moved Banglalink's telecom platform from monoliths to NestJS & Go microservices |
-| **Millions of req** | Go JWT authorization service behind Nginx; designed BL-IAM with network login |
+| **Millions of auth requests** | Go JWT authorization service behind Nginx; designed BL-IAM with network login |
 | **75% faster releases** | Containerised 9 production apps — hours instead of days |
 | **~60% lower latency** | Query and index tuning on SaaS backends |
 
@@ -53,24 +53,22 @@ I bring AI into real products the same way I build backends: measured, with guar
 
 ## 🛠 Tech stack
 
-<p>
+<p align="center">
   <img src="https://skillicons.dev/icons?i=ts,nodejs,nestjs,go,python,django,graphql,react,nextjs,angular,tailwind,flutter&perline=12" />
 </p>
-<p>
+<p align="center">
   <img src="https://skillicons.dev/icons?i=aws,gcp,docker,kubernetes,githubactions,rabbitmq,postgres,mysql,mongodb,redis,prisma,nginx&perline=12" />
 </p>
 
 ## 📊 GitHub stats
 
-<sub>Generated monthly from all my repositories (public, private and organization) via GitHub Actions. Only totals are shown.</sub>
-
+<p align="center">
+  <img width="100%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/overview.svg" alt="GitHub activity across all repositories" />
+</p>
 <p align="center">
   <img width="49%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/languages.svg" alt="Languages across all repositories" />
-  <img width="49%" src="https://streak-stats.demolab.com?user=nhasaan&theme=tokyonight&hide_border=true" alt="Contribution streak" />
+  <img width="49%" src="https://github.com/nhasaan/nhasaan/raw/main/assets/activity.svg" alt="Contributions in the last 12 months" />
 </p>
-
-<p align="center">
-  <img src="https://github.com/nhasaan/nhasaan/raw/main/assets/metrics-overview.svg" alt="Activity overview" />
-</p>
+<p align="center"><sub>Generated monthly from all my repositories (public, private &amp; organization). Totals only.</sub></p>
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=100&section=footer" />
