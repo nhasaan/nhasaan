@@ -1,0 +1,44 @@
+name: Metrics
+
+on:
+  # Daily at 06:17 Dhaka time (00:17 UTC)
+  schedule: [{ cron: "17 0 * * *" }]
+  # Manual "Run workflow" button in the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics
+  cancel-in-progress: true
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      # Overview: totals + full-year contribution calendar (no repo names)
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: assets/metrics-overview.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: nhasaan
+          template: classic
+          base: header, activity, community, repositories
+          config_timezone: Asia/Dhaka
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+      # Languages across public + private repos (percentages only)
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: assets/metrics-languages.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: nhasaan
+          template: classic
+          base: ""
+          config_timezone: Asia/Dhaka
+          plugin_languages: yes
+          plugin_languages_limit: 10
+          plugin_languages_details: percentage
+          plugin_languages_ignored: html, css, scss, less, shell, dockerfile, makefile, blade, procfile
